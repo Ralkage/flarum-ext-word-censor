@@ -1,0 +1,51 @@
+{
+    "name": "ralkage/flarum-ext-word-censor",
+    "description": "Configurable word censoring with per-user toggle. On by default for guests and registered users.",
+    "type": "flarum-extension",
+    "keywords": [
+        "moderation",
+        "censor",
+        "profanity",
+        "filter"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Ralkage",
+            "email": "me@ralkage.com",
+            "homepage": "https://ralkage.com"
+        }
+    ],
+    "homepage": "https://ralkage.com",
+    "require": {
+        "flarum/core": "^1.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ralkage\\WordCensor\\": "src/"
+        }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Word Censor",
+            "category": "feature",
+            "icon": {
+                "name": "fas fa-eye-slash",
+                "backgroundColor": "#8e44ad",
+                "color": "#fff"
+            }
+        },
+        "flarum-cli": {
+            "modules": {
+                "admin": true,
+                "forum": true,
+                "js": true,
+                "jsCommon": false,
+                "css": true,
+                "locale": true
+            }
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
