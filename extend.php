@@ -24,9 +24,11 @@ return [
         ->default('ralkage-word-censor.word_list', '')
         ->default('ralkage-word-censor.replacement', '*'),
 
+    // @TODO: Replace with the new implementation https://docs.flarum.org/2.x/extend/api#extending-api-resources
     (new Extend\ApiSerializer(CurrentUserSerializer::class))
         ->attributes(AddUserAttributes::class),
 
+    // @TODO: Replace with the new implementation https://docs.flarum.org/2.x/extend/api#extending-api-resources
     (new Extend\ApiSerializer(BasicPostSerializer::class))
         ->attributes(CensorPostContent::class),
 ];
