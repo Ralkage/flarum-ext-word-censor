@@ -1,10 +1,12 @@
 <?php
 
-use Flarum\Api\Serializer\BasicPostSerializer;
-use Flarum\Api\Serializer\CurrentUserSerializer;
+use Flarum\Api\Context;
+use Flarum\Api\Resource;
+use Flarum\Api\Schema;
 use Flarum\Extend;
-use Ralkage\WordCensor\AddUserAttributes;
-use Ralkage\WordCensor\CensorPostContent;
+use Flarum\Post\CommentPost;
+use Flarum\User\User;
+use Ralkage\WordCensor\WordCensorService;
 
 return [
     (new Extend\Frontend('admin'))
@@ -24,11 +26,33 @@ return [
         ->default('ralkage-word-censor.word_list', '')
         ->default('ralkage-word-censor.replacement', '*'),
 
-    // @TODO: Replace with the new implementation https://docs.flarum.org/2.x/extend/api#extending-api-resources
-    (new Extend\ApiSerializer(CurrentUserSerializer::class))
-        ->attributes(AddUserAttributes::class),
+    (new Extend\ApiResource(Resource\UserResource::class))
+        ->fields(fn () => [
+            Schema\Boolean::make('wordCensorEnabled')
+                ->visible(fn (User $user, Context $context) => $context->getActor()->id === $user->id)
+                ->get(fn (User $user) => (bool) $user->getPreference('wordCensorEnabled', true)),
+        ]),
 
-    // @TODO: Replace with the new implementation https://docs.flarum.org/2.x/extend/api#extending-api-resources
-    (new Extend\ApiSerializer(BasicPostSerializer::class))
-        ->attributes(CensorPostContent::class),
+    (new Extend\ApiResource(Resource\PostResource::class))
+        ->field('contentHtml', function (Schema\Str $field) {
+            $ref = new ReflectionProperty($field, 'getter');
+            $ref->setAccessible(true);
+            $originalGet = $ref->getValue($field);
+
+            return $field->get(function (CommentPost $post, Context $context) use ($originalGet) {
+                $value = $originalGet ? $originalGet($post, $context) : null;
+
+                if ($value === null) {
+                    return $value;
+                }
+
+                $censor = resolve(WordCensorService::class);
+
+                if ($censor->shouldCensor($context->getActor())) {
+                    return $censor->censorHtml($value);
+                }
+
+                return $value;
+            });
+        }),
 ];

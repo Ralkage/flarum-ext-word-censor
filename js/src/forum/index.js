@@ -1,29 +1,24 @@
 import app from 'flarum/forum/app';
 import { extend } from 'flarum/common/extend';
-import SettingsPage from 'flarum/forum/components/SettingsPage';
 import Switch from 'flarum/common/components/Switch';
 
 app.initializers.add('ralkage/word-censor', () => {
-  extend(SettingsPage.prototype, 'settingsItems', function (items) {
-    const user = app.session.user;
+  extend('flarum/forum/components/SettingsPage', 'privacyItems', function (items) {
+    const user = this.user;
     if (!user) return;
 
     items.add(
       'wordCensor',
-      <div className="Form-group">
-        <Switch
-          state={user.attribute('wordCensorEnabled') !== false}
-          onchange={(value) => {
-            user.savePreferences({ wordCensorEnabled: value }).then(() => {
-              // Reload to re-fetch posts with updated censoring
-              window.location.reload();
-            });
-          }}
-        >
-          {app.translator.trans('ralkage-word-censor.forum.settings.word_censor_label')}
-        </Switch>
-        <p className="helpText">{app.translator.trans('ralkage-word-censor.forum.settings.word_censor_help')}</p>
-      </div>,
+      <Switch
+        state={user.preferences().wordCensorEnabled !== false}
+        onchange={(value) => {
+          user.savePreferences({ wordCensorEnabled: value }).then(() => {
+            window.location.reload();
+          });
+        }}
+      >
+        {app.translator.trans('ralkage-word-censor.forum.settings.word_censor_label')}
+      </Switch>,
       -10
     );
   });
