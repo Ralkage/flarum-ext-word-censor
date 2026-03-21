@@ -22,9 +22,7 @@ app.initializers.add('ralkage/word-censor', () => {
         >
           {app.translator.trans('ralkage-word-censor.forum.settings.word_censor_label')}
         </Switch>
-        <p className="helpText">
-          {app.translator.trans('ralkage-word-censor.forum.settings.word_censor_help')}
-        </p>
+        <p className="helpText">{app.translator.trans('ralkage-word-censor.forum.settings.word_censor_help')}</p>
       </div>,
       -10
     );

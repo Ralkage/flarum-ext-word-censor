@@ -1,0 +1,9 @@
+preset: recommended
+
+risky: false
+
+enabled:
+  - alpha_ordered_imports
+
+disabled:
+  - binary_operator_spaces

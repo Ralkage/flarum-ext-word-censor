@@ -25,6 +25,24 @@
             "Ralkage\\WordCensor\\": "src/"
         }
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Ralkage\\WordCensor\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^9.5"
+    },
+    "scripts": {
+        "test": [
+            "@test:unit"
+        ],
+        "test:unit": "phpunit -c tests/phpunit.unit.xml"
+    },
+    "scripts-descriptions": {
+        "test": "Runs all tests.",
+        "test:unit": "Runs all unit tests."
+    },
     "extra": {
         "flarum-extension": {
             "title": "Word Censor",
@@ -42,7 +60,13 @@
                 "js": true,
                 "jsCommon": false,
                 "css": true,
-                "locale": true
+                "locale": true,
+                "gitConf": true,
+                "githubActions": true,
+                "prettier": true,
+                "backendTesting": true,
+                "editorConfig": true,
+                "styleci": true
             }
         }
     },
